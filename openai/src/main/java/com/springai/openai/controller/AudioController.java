@@ -19,10 +19,10 @@ public class AudioController {
         this.transcriptionModel = transcriptionModel;
     }
 
-    @GetMapping("/transcribe")
-    String transcribe(@Value("classpath:SpringAI.mp3") Resource audioFile) {
-        AudioTranscriptionPrompt prompt = new AudioTranscriptionPrompt(audioFile);
-        AudioTranscriptionResponse response = transcriptionModel.call(prompt);
-        return response.getResult().getOutput();
-    }
+//    @GetMapping("/transcribe")
+//    String transcribe(@Value("classpath:SpringAI.mp3") Resource audioFile) {
+//        AudioTranscriptionPrompt prompt = new AudioTranscriptionPrompt(audioFile);
+//        AudioTranscriptionResponse response = transcriptionModel.call(prompt);
+//        return response.getResult().getOutput();
+//    }
 }

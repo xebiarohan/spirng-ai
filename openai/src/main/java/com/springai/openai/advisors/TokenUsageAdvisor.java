@@ -9,6 +9,8 @@ import org.springframework.ai.chat.client.advisor.api.CallAdvisorChain;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 
+import java.util.Objects;
+
 public class TokenUsageAdvisor implements CallAdvisor {
 
     private static final Logger logger = LoggerFactory.getLogger(TokenUsageAdvisor.class);
@@ -17,7 +19,7 @@ public class TokenUsageAdvisor implements CallAdvisor {
     public ChatClientResponse adviseCall(ChatClientRequest chatClientRequest, CallAdvisorChain callAdvisorChain) {
         ChatClientResponse chatClientResponse = callAdvisorChain.nextCall(chatClientRequest);
         ChatResponse chatResponse = chatClientResponse.chatResponse();
-        if(chatResponse.getMetadata() != null) {
+        if(Objects.requireNonNull(chatResponse).getMetadata() != null) {
             Usage usage = chatResponse.getMetadata().getUsage();
 
             if(usage != null) {

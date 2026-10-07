@@ -146,3 +146,6 @@ Spring AI
     - Displaying matrix using a dashboard
 
 ## OpenTelemetry and Jaeger
+
+## AI Agent
+    
