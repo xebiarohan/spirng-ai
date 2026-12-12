@@ -22,10 +22,7 @@ public class McpServerToolFilter implements McpToolFilter {
 
         LOGGER.info("Evaluating tool '{}' from MCP server '{}'", toolName, serverName);
 
-        // Example: Block all tools from GitHub MCP server.
-        // TIP: instead of the hard-coded "github", inject a configurable list, e.g.
-        //   @Value("${mcp.tool-filter.blocked-servers:}") List<String> blockedServers;
-        // so prod can block it while dev allows it (see class-level docs).
+
         if (serverName.toLowerCase().contains("github")) {
             LOGGER.warn(
                     "Tool '{}' rejected because it belongs to the blocked MCP server '{}'",

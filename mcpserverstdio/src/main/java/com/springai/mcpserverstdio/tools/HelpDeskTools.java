@@ -33,8 +33,7 @@ public class HelpDeskTools {
     }
 
     @McpTool(name = "getTicketStatus", description = "Fetch the status of the tickets based on a given username")
-    List<HelpDeskTicket> getTicketStatus(ToolContext toolContext) {
-        String username = (String) toolContext.getContext().get("username");
+    List<HelpDeskTicket> getTicketStatus(@McpToolParam(description = "name of the user") String username) {
         LOGGER.info("Fetching tickets for user: {}", username);
         List<HelpDeskTicket> tickets =  helpDeskTicketService.getTicketsByUsername(username);
         LOGGER.info("Found {} tickets for user: {}", tickets.size(), username);
